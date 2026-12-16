@@ -1,0 +1,13 @@
+min_body_chars: 20
+blocked_keywords:
+  - "광고"
+  - "협찬"
+  - "이벤트"
+  - "할인쿠폰"
+  - "비트코인"
+  - "주식"
+  - "sponsored"
+  - "giveaway"
+dedup_similarity_threshold: 0.72
+dedup_lookback_days: 14
+max_clusters_for_llm: 10
