@@ -277,9 +277,30 @@ def extract_items(candidates: list[ClusterCand], api_key: str) -> tuple[list[Pai
     if not candidates or not api_key:
         return [], 0
 
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+def _pick_available_model(api_key: str) -> str:
+    try:
+        r = requests.get(
+            f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}",
+            timeout=15,
+        )
+        r.raise_for_status()
+        for m in r.json().get("models", []):
+            name = (m.get("name") or "").replace("models/", "")
+            methods = m.get("supportedGenerationMethods") or []
+            if "generateContent" in methods and ("flash" in name or "gemini" in name):
+                return name
+    except Exception:
+        pass
+    return "gemini-2.0-flash"
 
+
+def extract_items(candidates: list[ClusterCand], api_key: str) -> tuple[list[PainPointItem], int]:
+    if not candidates or not api_key:
+        return [], 0
+
+    model = os.getenv("GEMINI_MODEL", "").strip() or _pick_available_model(api_key)
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    
     compact = [
         {
             "cluster_id": c.cluster_id,
