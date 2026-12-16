@@ -1,0 +1,17 @@
+request_timeout_sec: 15
+max_retries: 3
+backoff_base_sec: 1.5
+
+sources:
+  - name: "Reddit - r/HomeImprovement"
+    url: "https://www.reddit.com/r/HomeImprovement/.rss"
+    enabled: true
+  - name: "Reddit - r/HVAC"
+    url: "https://www.reddit.com/r/HVAC/.rss"
+    enabled: true
+  - name: "Reddit - r/Appliances"
+    url: "https://www.reddit.com/r/Appliances/.rss"
+    enabled: true
+  - name: "Google News - Daily Painpoints"
+    url: "https://news.google.com/rss/search?q=%EB%B6%88%ED%8E%B8+OR+%EA%B3%A0%EC%9E%A5+OR+%EC%B2%A0%EA%B1%B0+OR+%EA%B2%B0%EB%A1%9C&hl=ko&gl=KR&ceid=KR:ko"
+    enabled: true
